@@ -2,9 +2,9 @@ import { createIoCContainer } from './ioc';
 
 import type { User } from './types';
 
-type IoC = ReturnType<typeof createIoCContainer>;
+export const ioc = createIoCContainer();
 
-const renderUsers = async (ioc: IoC) => {
+const renderUsers = async () => {
   const usersService = ioc.resolve('users');
   const users = await usersService.getUsers();
 
@@ -22,13 +22,15 @@ const app = () => {
   const config = (window as any).__CONFIG__;
   delete (window as any).__CONFIG__;
 
-  const ioc = createIoCContainer(config.api);
+  ioc.register('config', config.api);
 
-  ioc.resolve('logger').info('Page is loaded.');
-
-  renderUsers(ioc);
+  renderUsers();
 };
 
 window.onload = () => {
+  const logger = ioc.resolve('logger');
+
+  logger.info('Page is loaded.');
+
   app();
 };

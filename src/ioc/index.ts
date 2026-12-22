@@ -13,11 +13,10 @@ export type IoCResources = {
   users: typeof Users;
 };
 
-export const createIoCContainer = (config: ApiConfig) => {
+export const createIoCContainer = () => {
   const ioc = new IoCContainer<IoCResources>();
 
   ioc
-    .register('config', config)
     .registerClass('logger', Logger)
     .registerClass('http', HTTP)
     .registerClass('users', Users);
